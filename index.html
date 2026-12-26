@@ -15,7 +15,7 @@ button.on{border-color:var(--acc);background:var(--acc);color:var(--bg)}
 article{background:var(--card);border-top:3px solid var(--line);padding:16px;margin-top:16px;overflow-x:auto}
 .o{display:block;width:100%;text-align:left;margin-top:8px}
 .ok{border-color:var(--ok)!important;box-shadow:inset 5px 0 var(--ok)}.no{border-color:var(--no)!important;box-shadow:inset 5px 0 var(--no)}
-.s{border-top:1px solid var(--line);padding:10px}.s button{margin:6px 6px 0 0;padding:4px 18px}
+.s{border-top:1px solid var(--line);padding:10px}.s button{margin:6px 6px 0 0;padding:8px 22px}.s .pick{background:var(--ink);color:var(--bg)}
 .ctx{border-left:3px solid var(--acc);padding-left:10px}input{width:9em;margin-right:8px}
 </style></head><body><main>
 <h1>Ôn tập Vật lí 12, học kỳ 1</h1>
@@ -40,10 +40,11 @@ function card([t,i],n){const k=t+'-'+i,q=D[t][i],c=el('article');
   c.append(el('div',`<b>Câu ${tab==3?n+1:i+1}.</b> ${t==2?q[1]:q[0]}`));
   if(t==0)q[1].forEach((o,j)=>{const b=el('button',`<b>${'ABCD'[j]}.</b> ${o}`,'o');if(a!==undefined){b.disabled=true;if(j===q[2])b.classList.add('ok');else if(j===a)b.classList.add('no')}b.onclick=()=>set(j);c.append(b)});
   if(t==1)q[1].forEach((o,j)=>{const v=(a||{})[j],r=el('div',`<b>${'abcd'[j]})</b> ${o}<br>`,'s');
-   [true,false].forEach(x=>{const b=el('button',x?'Đúng':'Sai');if(v!==undefined){b.disabled=true;if(x===q[2][j])b.className='ok';else if(x===v)b.className='no'}b.onclick=()=>set({...a,[j]:x});r.append(b)});c.append(r)});
+   [true,false].forEach(x=>{const b=el('button',x?'Đúng':'Sai');if(v!==undefined){b.disabled=true;if(x===q[2][j])b.className='ok';else if(x===v)b.className='no';if(x===v)b.classList.add('pick')}b.onclick=()=>set({...a,[j]:x});r.append(b)});c.append(r)});
   if(t==2){const inp=el('input'),b=el('button','Kiểm tra'),p=el('p');inp.inputMode='decimal';inp.setAttribute('aria-label','Đáp số');inp.value=a??'';
-   const go=()=>inp.value.trim()&&set(inp.value.trim());b.onclick=go;inp.onkeydown=e=>e.key=='Enter'&&go();p.append(inp,b);c.append(p);
+   const go=()=>inp.value.trim()&&set(inp.value.trim());b.onclick=go;inp.onkeydown=e=>{if(e.key=='Enter')go()};p.append(inp,b);c.append(p);
    if(a!==undefined){const ok=grade(t,i);inp.className=ok?'ok':'no';c.append(el('div',`<b>${ok?'Đúng.':'Chưa đúng.'}</b> Đáp số: ${String(q[2]).replace('.',',')}<br>${q[4]}`))}}
+ if(ans[k]!==undefined){const r=el('button','Làm lại câu này','o');r.onclick=()=>{delete ans[k];save();draw();stat()};c.append(r)}
  };draw();return c}
 function render(){$('tabs').innerHTML='';names.forEach((n,i)=>{const b=el('button',`${n} (${order[i].length})`,i==tab?'on':'');b.onclick=()=>{tab=i;view=null;render()};$('tabs').append(b)});
  $('list').innerHTML='';(view||order[tab]).forEach((q,n)=>$('list').append(card(q,n)));stat()}
